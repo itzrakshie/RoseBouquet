@@ -1,26 +1,104 @@
-# Burgundy Rose Bouquet — Procedural Digital Floral Art in Java
-**Created by Raksha** · Java 17+, no libraries
-Run from this folder: `./run.sh png` → out/bouquet.png, `./run.sh video` → out/bouquet.mp4 (1080x1920, 30 fps, 15 s).
-MP4 needs FFmpeg on PATH (`brew install ffmpeg`, `sudo apt install ffmpeg`, `winget install ffmpeg`).
-Windows: `javac -encoding utf8 -d build src/*.java && java -cp build Main video`
+# Burgundy Rose Bouquet
+### Procedural Digital Floral Art in Java
 
-## Files
-Geometry: surfaces (roses, leaves, stems, black-and-gold wrap, ribbon, butterfly). Renderer: lighting, z-buffer, glyphs, bloom. Main: layout, camera, timeline, code panel, export.
+**Created by Sree Raksha S P** · Java 17+ · No external libraries
 
-## Math
-- Petal: surface (u,v) wrapped around the flower axis; radius and height are functions of v and layer q, with a curled rim. Azimuth advances by the golden angle (2.39996 rad).
-- Roses sit on a sunflower spiral (r = sqrt(i/N)). Stems and ribbon are cubic Beziers.
-- Normals: cross product of finite differences. Light: ambient + Lambert + Blinn-Phong, with a light-space depth map for shadows.
-- Screen: one depth-tested sample per 5x7 cell; material picks the glyph set, luminance picks the glyph. Depth differences darken creases.
+An experiment in transforming mathematics and code into digital floral art.
 
-## Config (bouquet.properties)
-seed, roses (default 13, max 63), roseSize, spread (arrangement), petals, colors (6 hex, dark to light), butterflyX/Y (resting point).
+A procedurally generated bouquet featuring burgundy roses, detailed petals, leaves, stems, elegant black-and-gold wrapping, a satin ribbon, and a golden butterfly.
+
+## Preview
+
+The project generates:
+- `out/bouquet.png` — High-resolution bouquet artwork.
+- `out/bouquet.mp4` — Animated bouquet video (1080 × 1920, 30 FPS, 15 seconds).
+
+## Run the Project
+
+### Requirements
+- Java JDK 17 or later
+- FFmpeg (required only for MP4 generation)
+
+### Windows (CMD)
+
+Compile the Java source:
+
+```cmd
+javac -encoding utf8 -d build src\*.java
+```
+
+Generate the bouquet image:
+
+```cmd
+java -cp build Main png
+```
+
+Generate the animation:
+
+```cmd
+java -cp build Main video
+```
+
+### FFmpeg installation
+
+Install FFmpeg if you want to generate the MP4:
+
+```cmd
+winget install ffmpeg
+```
+
+Restart CMD after installation and verify:
+
+```cmd
+ffmpeg -version
+```
+
+## Project Structure
+
+```text
+RoseBouquet/
+├── src/
+│   ├── Main.java
+│   ├── Geometry.java
+│   └── Renderer.java
+├── bouquet.properties
+├── run.sh
+├── README.md
+├── REPORT.md
+└── out/
+    ├── bouquet.png
+    └── bouquet.mp4
+```
+
+## Technical Concepts
+
+- **Procedural Geometry:** Mathematical surfaces used to generate petals, flowers, leaves and stems.
+- **Golden Angle:** 2.39996 radians for organic petal placement.
+- **Sunflower Spiral:** Rose arrangement using radial positioning.
+- **Bezier Curves:** Used for stems and ribbon geometry.
+- **Lighting:** Ambient, Lambertian and Blinn–Phong shading.
+- **Depth Rendering:** Z-buffer-based visibility and shadows.
+- **Character Rendering:** Material-dependent glyphs and luminance-based shading.
+
+## Configuration
+
+The `bouquet.properties` file controls:
+
+- Random seed
+- Number of roses (default 13, maximum 63)
+- Rose size and arrangement spread
+- Petal configuration
+- Colour palette
+- Butterfly position
 
 ## Author
-Raksha — [github.com/sreeraksha0123](https://github.com/sreeraksha0123)
 
-## Layout
-src/ (Java), bouquet.properties, run.sh, REPORT.md, out/ (generated, git-ignored)
+**Sree Raksha S P**
 
-## Author
-Created by Raksha (Sree Raksha S P), [@itzrakshie](https://itzrakshie.github.io/)
+GitHub: [@itzrakshie](https://github.com/itzrakshie)
+
+Portfolio: [itzrakshie.github.io](https://itzrakshie.github.io/)
+
+---
+
+*Created with curiosity. Built with Java.*
